@@ -12,10 +12,16 @@ versioning-plugin = "1.21.4"
 checkstyle = { module = "com.puppycrawl.tools:checkstyle", version.ref = "checkstyle" }
 commons-collections = { module = "org.apache.commons:commons-collections4", version.ref = "commons-collections" }
 commons-io = { module = "commons-io:commons-io", version.ref = "commons-io" }
+junit-platformLauncher = { module = "org.junit.platform:junit-platform-launcher" }
 pmd = { module = "net.sourceforge.pmd:pmd-java", version.ref = "pmd" }
 spring-boot-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
 
 [plugins]
 lombok = { id = "io.freefair.lombok", version.ref = "lombok-plugin" }
 spotbugs = { id = "com.github.spotbugs", version.ref = "spotbugs-plugin" }
 versioning = { id = "pl.allegro.tech.build.axion-release", version.ref = "versioning-plugin" }
+
+[bundles]
+testing = ["spring-boot-starter-test"]
+testing-runtime = ["junit-platformLauncher"]

@@ -79,11 +79,14 @@ repositories {
     mavenCentral()
 }
 
+val libs = the<VersionCatalogsExtension>().named("libs")
+
 dependencies {
     implementation(platform(project(":platform")))
 
-    testImplementation("org.springframework.boot:spring-boot-starter-test") {
+    testImplementation(libs.findBundle("testing").get()) {
         exclude(group = "org.springframework")
         exclude(group = "org.springframework.boot")
     }
+    testRuntimeOnly(libs.findBundle("testing.runtime").get())
 }
